@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Work {
+  id        Int      @id @default(autoincrement())
+  title     String
+  desc      String
+  tags      String
+  type      String
+  domain    String?
+  release   String?
+  image     String?
+  url       String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  body      String
+  date      DateTime
+  createdAt DateTime @default(now())
+}
+
+model Profile {
+  id       Int     @id @default(1)
+  name     String  @default("赤井大祐")
+  nameEn   String  @default("Akai Daisuke")
+  role     String  @default("Editor / Writer · Tokyo")
+  bio      String  @default("")
+  twitter  String  @default("")
+  instagram String @default("")
+  heroImage String @default("")
+}
